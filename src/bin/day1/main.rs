@@ -1,17 +1,37 @@
+use adventofcode2026::utils;
 use std::collections::HashMap;
-use std::fs::File;
-use std::io::Read;
+use std::path::Path;
+use anyhow::Result;
 
-fn main() -> std::io::Result<()> {
-    let mut file = File::open("src/bin/day1/input1.txt")?;
-    let mut contents = String::new();
-    file.read_to_string(&mut contents)?;
+enum SortDir {
+    Asc,
+    Desc,
+}
 
-    let mut numbers: HashMap<i32, i32> = HashMap::new();
+fn main() -> Result<()> {
+    let input = utils::read_input()?;
 
-    for line in contents.lines() {
-        println!("{}", line);
-        let n: i32 = line.parse().unwrap();
+    utils::run_part("Part First", || part_one(&input).unwrap());
+    utils::run_part("Part Two", || part_two(&input).unwrap());
+
+    Ok(())
+}
+
+fn part_one(input: &str) -> Result<u32> {
+    let nums: Vec<(u32, u32)> = count_nums(input)?.into_iter().collect();
+    Ok(multiply(sort(nums, SortDir::Desc)))
+}
+
+fn part_two(input: &str) -> Result<u32> {
+    let nums: Vec<(u32, u32)> = count_nums(input)?.into_iter().collect();
+    Ok(multiply(sort(nums, SortDir::Asc)))
+}
+
+fn count_nums(input: &str) -> Result<HashMap<u32, u32>> {
+    let mut numbers: HashMap<u32, u32> = HashMap::new();
+
+    for line in input.split_whitespace() {
+        let n: u32 = line.parse()?;
         let v = &numbers.get(&n).copied();
         match v {
             Some(v) => {
@@ -23,21 +43,29 @@ fn main() -> std::io::Result<()> {
         }
     }
 
-    let mut numbers: Vec<(i32, i32)> = numbers.into_iter().collect();
+    Ok(numbers)
+}
 
-    // First part
-    // numbers.sort_by_key(|&(_, val)| std::cmp::Reverse(val));
+fn sort(mut nums: Vec<(u32, u32)>, dir: SortDir) -> Vec<(u32, u32)> {
+    match dir {
+        SortDir::Asc => {
+            nums.sort_by_key(|&(_, val)| val);
+        }
+        SortDir::Desc => {
+            nums.sort_by_key(|&(_, val)| std::cmp::Reverse(val));
+        }
+    }
 
-    // Second part
-    numbers.sort_by_key(|&(_, val)| val);
+    nums
+}
 
+
+fn multiply(nums: Vec<(u32, u32)>) -> u32 {
     let mut res = 1;
     for place in 0..3 {
-        let v = numbers[place].0;
+        let v = nums[place].0;
         res = res * v;
     }
 
-    println!("{}", res);
-
-    Ok(())
+    res
 }

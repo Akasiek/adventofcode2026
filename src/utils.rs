@@ -1,0 +1,26 @@
+use anyhow::{Context, Result};
+use std::fmt::Display;
+use std::fs;
+use std::path::Path;
+use std::time::Instant;
+
+pub fn run_part<T: Display, F: FnOnce() -> T>(part_name: &str, func: F) {
+    let start = Instant::now();
+    let result = func();
+    let duration = start.elapsed();
+    println!("[{}] Result: {}", part_name, result);
+    println!("[{}] Time: {:?}", part_name, duration);
+}
+
+pub fn read_input() -> Result<String> {
+    let input_path = Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join(Path::new(file!()).parent().unwrap())
+        .join("input.txt");
+
+    read_input_from_file(&input_path)
+}
+
+pub fn read_input_from_file(path: impl AsRef<Path>) -> Result<String> {
+    fs::read_to_string(&path)
+        .with_context(|| format!("Failed to read input file: {:?}", path.as_ref()))
+}
