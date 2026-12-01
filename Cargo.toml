@@ -1,0 +1,10 @@
+[package]
+name = "adventofcode2026"
+version = "0.1.0"
+edition = "2024"
+
+[[bin]]
+name = "day1"
+path = "src/bin/day1/main.rs"
+
+[dependencies]
