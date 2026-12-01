@@ -1,7 +1,6 @@
 use adventofcode2026::utils;
-use std::collections::HashMap;
-use std::path::Path;
 use anyhow::Result;
+use std::collections::HashMap;
 
 enum SortDir {
     Asc,
