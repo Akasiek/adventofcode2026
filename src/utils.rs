@@ -12,9 +12,9 @@ pub fn run_part<T: Display, F: FnOnce() -> T>(part_name: &str, func: F) {
     println!("[{}] Time: {:?}", part_name, duration);
 }
 
-pub fn read_input() -> Result<String> {
+pub fn read_input(file: &str) -> Result<String> {
     let input_path = Path::new(env!("CARGO_MANIFEST_DIR"))
-        .join(Path::new(file!()).parent().unwrap())
+        .join(Path::new(file).parent().unwrap())
         .join("input.txt");
 
     read_input_from_file(&input_path)
