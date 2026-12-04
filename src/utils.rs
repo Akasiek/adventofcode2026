@@ -24,3 +24,17 @@ pub fn read_input_from_file(path: impl AsRef<Path>) -> Result<String> {
     fs::read_to_string(&path)
         .with_context(|| format!("Failed to read input file: {:?}", path.as_ref()))
 }
+
+#[macro_export]
+macro_rules! day_main {
+    ($part_one:ident, $part_two:ident) => {
+        fn main() -> anyhow::Result<()> {
+            let input = $crate::utils::read_input(file!())?;
+
+            $crate::utils::run_part("Part First", || $part_one(&input).unwrap());
+            $crate::utils::run_part("Part Two", || $part_two(&input).unwrap());
+
+            Ok(())
+        }
+    };
+}

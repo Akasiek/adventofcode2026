@@ -1,16 +1,8 @@
-use adventofcode2026::utils;
 use anyhow::Result;
 
 const ROAD: &str = "roygbv";
 
-fn main() -> Result<()> {
-    let input = utils::read_input(file!())?;
-
-    utils::run_part("Part First", || part_one(&input).unwrap());
-    utils::run_part("Part Two", || part_two(&input).unwrap());
-
-    Ok(())
-}
+adventofcode2026::day_main!(part_one, part_two);
 
 fn part_one(input: &str) -> Result<i32> {
     let road: Vec<char> = ROAD.chars().collect();

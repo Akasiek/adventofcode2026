@@ -1,13 +1,6 @@
-use adventofcode2026::utils;
 
-fn main() -> anyhow::Result<()> {
-    let input = utils::read_input(file!())?;
+adventofcode2026::day_main!(part_one, part_two);
 
-    utils::run_part("Part First", || part_one(&input).unwrap());
-    utils::run_part("Part Two", || part_two(&input).unwrap());
-
-    Ok(())
-}
 fn part_one(input: &str) -> anyhow::Result<i32> {
     let mut squares: i32 = 0;
 

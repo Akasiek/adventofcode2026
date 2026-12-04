@@ -1,4 +1,3 @@
-use adventofcode2026::utils;
 use anyhow::Result;
 use std::collections::HashMap;
 
@@ -7,14 +6,7 @@ enum SortDir {
     Desc,
 }
 
-fn main() -> Result<()> {
-    let input = utils::read_input()?;
-
-    utils::run_part("Part First", || part_one(&input).unwrap());
-    utils::run_part("Part Two", || part_two(&input).unwrap());
-
-    Ok(())
-}
+adventofcode2026::day_main!(part_one, part_two);
 
 fn part_one(input: &str) -> Result<u32> {
     let nums: Vec<(u32, u32)> = count_nums(input)?.into_iter().collect();
